@@ -61,17 +61,12 @@ no internet connection (the machine itself has no connectivity).
 - [ ] Capture the remaining milk sizes (M/XL), descaling, filter and error messages
 - [ ] Waking the display itself (it reacts only to a touch)
 
-## Photos
-| Display board – connector CN1, pins numbered | Display board in its housing |
-|---|---|
-| ![display board CN1](docs/display-board-cn1.jpg) | ![display board](docs/display-board-side.jpg) |
-
-| Panel cable entering the display housing | Inside, top cover removed | Type label |
-|---|---|---|
-| ![panel cable](docs/panel-cable.jpg) | ![inside](docs/inside-top.jpg) | ![type label](docs/type-label.jpg) |
-
 ## Wiring
 ![wiring](docs/wiring.png)
+
+| NodeMCU – used pins | Display board – connector CN1, pins numbered from the bottom |
+|---|---|
+| ![NodeMCU pins](docs/nodemcu-pins.png) | ![CN1](docs/display-board-cn1.jpg) |
 
 The 6-wire cable between the display panel and the main board, connector **CN1** on the display board,
 pins counted **from the bottom**:
@@ -90,6 +85,15 @@ pins counted **from the bottom**:
 * Put connectors on both ends of the cut wire: without a running ESP the panel cannot reach the board, so you can
   re-join the wire any time and the machine is original again.
 * **Flash the firmware before cutting the wire** (with D8 not connected) – the ESP must already forward the panel's frames.
+
+## Photos
+| Display board in its housing | Panel cable entering the display housing |
+|---|---|
+| ![display board](docs/display-board-side.jpg) | ![panel cable](docs/panel-cable.jpg) |
+
+| Inside, top cover removed | Type label |
+|---|---|
+| ![inside](docs/inside-top.jpg) | ![type label](docs/type-label.jpg) |
 
 ## Protocol
 Frame `02 | LEN | data | SEQ | CRC16-XMODEM`, 57600 8N1. The panel polls the board every 100 ms and the board answers
