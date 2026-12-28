@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720" font-family="DejaVu Sans, sans-serif">
+<rect width="1100" height="720" fill="#fff"/>
+<text x="550" y="40" text-anchor="middle" font-size="26" font-weight="bold" fill="#212121">Krups EA872 – NodeMCU in the panel → board command wire</text>
+<text x="550" y="68" text-anchor="middle" font-size="15" fill="#666">Only CN1 pin 3 is cut. 3.3 V logic, no level shifter. 1 kΩ in series on every data wire.</text>
+<rect x="40" y="110" width="330" height="330" rx="14" fill="#2e7d32"/>
+<text x="205" y="142" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">PANEL (display) – CN1</text>
+<text x="205" y="162" text-anchor="middle" font-size="13" fill="#c8e6c9">pins counted from the bottom</text>
+<g font-size="15" fill="#fff"><text x="58" y="215">3 · panel → board (commands)</text><text x="58" y="295">4 · board → panel (status)</text><text x="58" y="375">5 · GND</text><text x="58" y="430">6 · 5 V</text></g>
+<g fill="#ffd54f"><circle cx="370" cy="210" r="7"/><circle cx="370" cy="290" r="7"/><circle cx="370" cy="370" r="7"/><circle cx="370" cy="425" r="7"/><circle cx="760" cy="425" r="7"/></g>
+<rect x="40" y="500" width="330" height="140" rx="14" fill="#5d4037"/>
+<text x="205" y="532" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">MAIN BOARD</text>
+<text x="58" y="585" font-size="15" fill="#fff">pin 3 wire, board end</text>
+<text x="58" y="615" font-size="13" fill="#d7ccc8">pins 1, 2, 4, 5, 6 stay connected</text>
+<circle cx="370" cy="580" r="7" fill="#ffd54f"/>
+<rect x="760" y="150" width="300" height="440" rx="14" fill="#263238"/>
+<text x="910" y="185" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">NodeMCU (ESP8266)</text>
+<g font-size="17" fill="#fff"><text x="790" y="215">D7 (GPIO13) RX</text><text x="790" y="295">D1 (GPIO5)</text><text x="790" y="375">G</text><text x="790" y="585">D8 (GPIO15) TX</text></g>
+<text x="790" y="430" font-size="17" fill="#fff">VIN (5 V)</text>
+<g fill="#ffd54f"><circle cx="760" cy="210" r="7"/><circle cx="760" cy="290" r="7"/><circle cx="760" cy="370" r="7"/><circle cx="760" cy="580" r="7"/></g>
+<line x1="377" y1="210" x2="520" y2="210" stroke="#1565c0" stroke-width="5"/>
+<rect x="520" y="198" width="70" height="24" rx="4" fill="#d7ccc8" stroke="#6d4c41" stroke-width="2"/><text x="555" y="216" text-anchor="middle" font-size="14">1 kΩ</text>
+<line x1="590" y1="210" x2="753" y2="210" stroke="#1565c0" stroke-width="5"/>
+<text x="670" y="200" text-anchor="middle" font-size="13" fill="#1565c0">blue, panel end</text>
+<line x1="377" y1="290" x2="520" y2="290" stroke="#f9a825" stroke-width="5"/>
+<rect x="520" y="278" width="70" height="24" rx="4" fill="#d7ccc8" stroke="#6d4c41" stroke-width="2"/><text x="555" y="296" text-anchor="middle" font-size="14">1 kΩ</text>
+<line x1="590" y1="290" x2="753" y2="290" stroke="#f9a825" stroke-width="5"/>
+<text x="670" y="280" text-anchor="middle" font-size="13" fill="#8d6e00">yellow (tap, not cut)</text>
+<line x1="377" y1="370" x2="753" y2="370" stroke="#212121" stroke-width="5"/>
+<line x1="377" y1="425" x2="753" y2="425" stroke="#e53935" stroke-width="5"/>
+<text x="560" y="415" text-anchor="middle" font-size="13" fill="#b71c1c">5 V – the ESP is powered from the machine</text>
+<text x="560" y="360" text-anchor="middle" font-size="13">GND (common ground)</text>
+<line x1="377" y1="580" x2="520" y2="580" stroke="#1565c0" stroke-width="5"/>
+<rect x="520" y="568" width="70" height="24" rx="4" fill="#d7ccc8" stroke="#6d4c41" stroke-width="2"/><text x="555" y="586" text-anchor="middle" font-size="14">1 kΩ</text>
+<line x1="590" y1="580" x2="753" y2="580" stroke="#1565c0" stroke-width="5"/>
+<text x="670" y="570" text-anchor="middle" font-size="13" fill="#1565c0">blue, board end</text>
+<text x="420" y="460" font-size="16" fill="#b71c1c" font-weight="bold">✂ pin 3 wire cut here</text>
+<text x="420" y="480" font-size="13" fill="#b71c1c">(put connectors on both ends so it can be re-joined)</text>
+<text x="550" y="680" text-anchor="middle" font-size="14" fill="#b71c1c">Without a running ESP the panel cannot talk to the board – re-join the cut wire if you remove the ESP.</text>
+<text x="550" y="702" text-anchor="middle" font-size="14" fill="#b71c1c">If the machine does not start after wiring, a damaged ESP input loads a line (here a burnt D6 – status moved to D1).</text>
+</svg>

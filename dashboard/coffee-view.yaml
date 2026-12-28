@@ -1,0 +1,528 @@
+# KRUPS coffee machine – control panel view (Home Assistant dashboard, raw configuration editor -> views:)
+# Needs (HACS): button-card, card-mod, layout-card + resource /local/krups/krups-wheel-card.js
+- title: Coffee
+  path: coffee
+  icon: mdi:coffee-maker
+  subview: true
+  type: panel
+  cards:
+  - type: custom:mod-card
+    card:
+      type: vertical-stack
+      cards:
+      - type: horizontal-stack
+        cards:
+        - type: custom:button-card
+          name: Back
+          icon: mdi:arrow-left
+          layout: icon_name
+          show_state: false
+          tap_action:
+            action: javascript
+            javascript: '[[[ window.history.back(); ]]]'
+          styles:
+            card:
+            - height: 34px
+            - border-radius: 8px
+            - background: '#24394c'
+            - width: 110px
+            name:
+            - color: '#fff'
+            - font-size: 13px
+            - font-weight: '700'
+            icon:
+            - color: '#fff'
+            - width: 18px
+        - type: custom:button-card
+          name: KRUPS coffee machine
+          show_icon: false
+          show_state: false
+          styles:
+            card:
+            - background: none
+            - box-shadow: none
+            - border: none
+            - padding: 4px 0
+            name:
+            - font-size: 18px
+            - font-weight: '800'
+            - justify-self: start
+      - type: grid
+        columns: 4
+        square: false
+        cards:
+        - type: custom:button-card
+          entity: select.krups_coffee_machine_drink
+          name: Ristretto
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: select.select_option
+            target:
+              entity_id: select.krups_coffee_machine_drink
+            data:
+              option: Ristretto
+          styles:
+            card:
+            - padding: 2px
+            - border-radius: 8px
+            - height: 24px
+            - background: '[[[ return entity.state==''Ristretto'' ? ''#6b4f12'' : ''#24394c''; ]]]'
+            - border: '[[[ return entity.state==''Ristretto'' ? ''1.5px solid #f5b301'' : ''1px solid #3b5468''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - letter-spacing: .2px
+            - color: '#fff'
+            - white-space: nowrap
+            - overflow: hidden
+            - text-overflow: ellipsis
+        - type: custom:button-card
+          entity: select.krups_coffee_machine_drink
+          name: Espresso
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: select.select_option
+            target:
+              entity_id: select.krups_coffee_machine_drink
+            data:
+              option: Espresso
+          styles:
+            card:
+            - padding: 2px
+            - border-radius: 8px
+            - height: 24px
+            - background: '[[[ return entity.state==''Espresso'' ? ''#6b4f12'' : ''#24394c''; ]]]'
+            - border: '[[[ return entity.state==''Espresso'' ? ''1.5px solid #f5b301'' : ''1px solid #3b5468''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - letter-spacing: .2px
+            - color: '#fff'
+            - white-space: nowrap
+            - overflow: hidden
+            - text-overflow: ellipsis
+        - type: custom:button-card
+          entity: select.krups_coffee_machine_drink
+          name: Lungo
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: select.select_option
+            target:
+              entity_id: select.krups_coffee_machine_drink
+            data:
+              option: Lungo
+          styles:
+            card:
+            - padding: 2px
+            - border-radius: 8px
+            - height: 24px
+            - background: '[[[ return entity.state==''Lungo'' ? ''#6b4f12'' : ''#24394c''; ]]]'
+            - border: '[[[ return entity.state==''Lungo'' ? ''1.5px solid #f5b301'' : ''1px solid #3b5468''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - letter-spacing: .2px
+            - color: '#fff'
+            - white-space: nowrap
+            - overflow: hidden
+            - text-overflow: ellipsis
+        - type: custom:button-card
+          entity: select.krups_coffee_machine_drink
+          name: Coffee
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: select.select_option
+            target:
+              entity_id: select.krups_coffee_machine_drink
+            data:
+              option: Coffee
+          styles:
+            card:
+            - padding: 2px
+            - border-radius: 8px
+            - height: 24px
+            - background: '[[[ return entity.state==''Coffee'' ? ''#6b4f12'' : ''#24394c''; ]]]'
+            - border: '[[[ return entity.state==''Coffee'' ? ''1.5px solid #f5b301'' : ''1px solid #3b5468''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - letter-spacing: .2px
+            - color: '#fff'
+            - white-space: nowrap
+            - overflow: hidden
+            - text-overflow: ellipsis
+        - type: custom:button-card
+          entity: select.krups_coffee_machine_drink
+          name: Doppio
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: select.select_option
+            target:
+              entity_id: select.krups_coffee_machine_drink
+            data:
+              option: Doppio
+          styles:
+            card:
+            - padding: 2px
+            - border-radius: 8px
+            - height: 24px
+            - background: '[[[ return entity.state==''Doppio'' ? ''#6b4f12'' : ''#24394c''; ]]]'
+            - border: '[[[ return entity.state==''Doppio'' ? ''1.5px solid #f5b301'' : ''1px solid #3b5468''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - letter-spacing: .2px
+            - color: '#fff'
+            - white-space: nowrap
+            - overflow: hidden
+            - text-overflow: ellipsis
+        - type: custom:button-card
+          entity: select.krups_coffee_machine_drink
+          name: Americano
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: select.select_option
+            target:
+              entity_id: select.krups_coffee_machine_drink
+            data:
+              option: Americano
+          styles:
+            card:
+            - padding: 2px
+            - border-radius: 8px
+            - height: 24px
+            - background: '[[[ return entity.state==''Americano'' ? ''#6b4f12'' : ''#24394c''; ]]]'
+            - border: '[[[ return entity.state==''Americano'' ? ''1.5px solid #f5b301'' : ''1px solid #3b5468''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - letter-spacing: .2px
+            - color: '#fff'
+            - white-space: nowrap
+            - overflow: hidden
+            - text-overflow: ellipsis
+        - type: custom:button-card
+          entity: select.krups_coffee_machine_drink
+          name: Cappuccino
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: select.select_option
+            target:
+              entity_id: select.krups_coffee_machine_drink
+            data:
+              option: Cappuccino
+          styles:
+            card:
+            - padding: 2px
+            - border-radius: 8px
+            - height: 24px
+            - background: '[[[ return entity.state==''Cappuccino'' ? ''#6b4f12'' : ''#24394c''; ]]]'
+            - border: '[[[ return entity.state==''Cappuccino'' ? ''1.5px solid #f5b301'' : ''1px solid #3b5468''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - letter-spacing: .2px
+            - color: '#fff'
+            - white-space: nowrap
+            - overflow: hidden
+            - text-overflow: ellipsis
+        - type: custom:button-card
+          entity: select.krups_coffee_machine_drink
+          name: Caffe Latte
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: select.select_option
+            target:
+              entity_id: select.krups_coffee_machine_drink
+            data:
+              option: Caffe Latte
+          styles:
+            card:
+            - padding: 2px
+            - border-radius: 8px
+            - height: 24px
+            - background: '[[[ return entity.state==''Caffe Latte'' ? ''#6b4f12'' : ''#24394c''; ]]]'
+            - border: '[[[ return entity.state==''Caffe Latte'' ? ''1.5px solid #f5b301'' : ''1px solid #3b5468''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - letter-spacing: .2px
+            - color: '#fff'
+            - white-space: nowrap
+            - overflow: hidden
+            - text-overflow: ellipsis
+        - type: custom:button-card
+          entity: select.krups_coffee_machine_drink
+          name: Latte Macchiato
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: select.select_option
+            target:
+              entity_id: select.krups_coffee_machine_drink
+            data:
+              option: Latte Macchiato
+          styles:
+            card:
+            - padding: 2px
+            - border-radius: 8px
+            - height: 24px
+            - background: '[[[ return entity.state==''Latte Macchiato'' ? ''#6b4f12'' : ''#24394c''; ]]]'
+            - border: '[[[ return entity.state==''Latte Macchiato'' ? ''1.5px solid #f5b301'' : ''1px solid #3b5468''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - letter-spacing: .2px
+            - color: '#fff'
+            - white-space: nowrap
+            - overflow: hidden
+            - text-overflow: ellipsis
+        - type: custom:button-card
+          entity: select.krups_coffee_machine_drink
+          name: Milk Foam
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: select.select_option
+            target:
+              entity_id: select.krups_coffee_machine_drink
+            data:
+              option: Milk Foam
+          styles:
+            card:
+            - padding: 2px
+            - border-radius: 8px
+            - height: 24px
+            - background: '[[[ return entity.state==''Milk Foam'' ? ''#6b4f12'' : ''#24394c''; ]]]'
+            - border: '[[[ return entity.state==''Milk Foam'' ? ''1.5px solid #f5b301'' : ''1px solid #3b5468''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - letter-spacing: .2px
+            - color: '#fff'
+            - white-space: nowrap
+            - overflow: hidden
+            - text-overflow: ellipsis
+        - type: custom:button-card
+          entity: select.krups_coffee_machine_drink
+          name: Hot Water
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: select.select_option
+            target:
+              entity_id: select.krups_coffee_machine_drink
+            data:
+              option: Hot Water
+          styles:
+            card:
+            - padding: 2px
+            - border-radius: 8px
+            - height: 24px
+            - background: '[[[ return entity.state==''Hot Water'' ? ''#6b4f12'' : ''#24394c''; ]]]'
+            - border: '[[[ return entity.state==''Hot Water'' ? ''1.5px solid #f5b301'' : ''1px solid #3b5468''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - letter-spacing: .2px
+            - color: '#fff'
+            - white-space: nowrap
+            - overflow: hidden
+            - text-overflow: ellipsis
+      - type: custom:mod-card
+        card:
+          type: custom:layout-card
+          layout_type: custom:grid-layout
+          layout:
+            grid-template-columns: 1fr 1.25fr 1fr
+            grid-gap: 6px
+            margin: '0'
+            padding: '0'
+            mediaquery:
+              '(max-width: 600px)':
+                grid-template-columns: 0.92fr 1.3fr 0.92fr
+                grid-gap: 4px
+          cards:
+          - type: custom:krups-wheel-card
+            mode: strength
+            height: 200
+          - type: custom:button-card
+            show_icon: false
+            show_state: false
+            name: '[[[ const n=states[''select.krups_coffee_machine_drink'']?.state||''Espresso''; const ml=parseFloat(states[''number.krups_coffee_machine_volume'']?.state)||40; const sila=states[''select.krups_coffee_machine_strength'']?.state||''2 beans''; const vel=states[''select.krups_coffee_machine_size'']?.state||''L''; const R={''Ristretto'':[20,25,30,35,40],''Espresso'':[40,50,60,70],''Lungo'':[70,80,90,100],''Coffee'':[80,90,100,110,120,130,140,150,160,170,180],''Doppio'':[40,50,60,70,80,90,100,110,120,130,140],''Americano'':[90,100,110,120,130,140,150],''Hot Water'':[20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200,210,220,230,240,250]}; const MILK=[''Cappuccino'',''Caffe Latte'',''Latte Macchiato'',''Milk Foam'']; const isMilk=MILK.includes(n); const list=R[n]||[]; let cv=list.length?list.reduce((a,b)=>Math.abs(b-ml)<Math.abs(a-ml)?b:a):0; let st=list.indexOf(cv)-2; if(st>list.length-5) st=list.length-5; if(st<0) st=0; return n.toUpperCase(); ]]]'
+            triggers_update:
+            - select.krups_coffee_machine_drink
+            - number.krups_coffee_machine_volume
+            - select.krups_coffee_machine_strength
+            - select.krups_coffee_machine_size
+            - sensor.krups_coffee_machine_state
+            custom_fields:
+              cup: "[[[ const n=states['select.krups_coffee_machine_drink']?.state||'Espresso'; const ml=parseFloat(states['number.krups_coffee_machine_volume']?.state)||40; const sila=states['select.krups_coffee_machine_strength']?.state||'2 beans'; const vel=states['select.krups_coffee_machine_size']?.state||'L'; const R={'Ristretto':[20,25,30,35,40],'Espresso':[40,50,60,70],'Lungo':[70,80,90,100],'Coffee':[80,90,100,110,120,130,140,150,160,170,180],'Doppio':[40,50,60,70,80,90,100,110,120,130,140],'Americano':[90,100,110,120,130,140,150],'Hot Water':[20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200,210,220,230,240,250]}; const MILK=['Cappuccino','Caffe Latte','Latte Macchiato','Milk Foam']; const isMilk=MILK.includes(n); const list=R[n]||[]; let cv=list.length?list.reduce((a,b)=>Math.abs(b-ml)<Math.abs(a-ml)?b:a):0; let st=list.indexOf(cv)-2; if(st>list.length-5) st=list.length-5; if(st<0) st=0; \nconst defs = `<defs>\n<linearGradient id=\"kgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".45\"/><stop offset=\".15\" stop-color=\"#fff\" stop-opacity=\".06\"/><stop offset=\".85\" stop-color=\"#fff\" stop-opacity=\".04\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\".3\"/></linearGradient>\n<linearGradient id=\"kcof\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e0882c\"/><stop offset=\".12\" stop-color=\"#9c4a14\"/><stop offset=\".3\" stop-color=\"#3a1607\"/><stop offset=\"1\" stop-color=\"#140703\"/></linearGradient>\n<linearGradient id=\"klm\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".28\" stop-color=\"#fbf6ee\"/><stop offset=\".42\" stop-color=\"#e9b98a\"/><stop offset=\".5\" stop-color=\"#d98a45\"/><stop offset=\".58\" stop-color=\"#f2e2cf\"/><stop offset=\"1\" stop-color=\"#fbf7f1\"/></linearGradient>\n<linearGradient id=\"kla\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fffaf2\"/><stop offset=\".22\" stop-color=\"#f3dcc0\"/><stop offset=\".45\" stop-color=\"#e2a468\"/><stop offset=\".75\" stop-color=\"#d27f3a\"/><stop offset=\"1\" stop-color=\"#c06a26\"/></linearGradient>\n<linearGradient id=\"kcap\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fffdf9\"/><stop offset=\".35\" stop-color=\"#f7efe4\"/><stop offset=\".5\" stop-color=\"#e39a58\"/><stop offset=\".7\" stop-color=\"#d1803e\"/><stop offset=\"1\" stop-color=\"#f3e7da\"/></linearGradient>\n<linearGradient id=\"kfo\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#f3eee8\"/></linearGradient>\n<linearGradient id=\"kwa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e6f7ff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#bfe6fb\" stop-opacity=\".35\"/></linearGradient>\n</defs>`;\n\nconst mug = (sc, fill, top, ghost) => {\n  const W=Math.round(110*sc), H=Math.round(96*sc);\n  const inner = `M30 ${top} L32 74 Q33 80 40 80 H70 Q77 80 78 74 L80 ${top} Z`;\n  const g = ghost ? `<g opacity=\".28\" transform=\"translate(22 -18) scale(.82)\"><path d=\"M22 22 L26 84 Q27 92 36 92 H74 Q83 92 84 84 L88 22\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M88 38 C104 38 106 66 86 68\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/></g>` : '';\n  return `<svg width=\"${W}\" height=\"${H}\" viewBox=\"0 0 120 105\">${defs}${g}\n  <ellipse cx=\"55\" cy=\"97\" rx=\"34\" ry=\"3.5\" fill=\"#000\" opacity=\".22\"/>\n  <path d=\"M86 36 C108 36 110 72 84 74\" fill=\"none\" stroke=\"rgba(255,255,255,.95)\" stroke-width=\"2.4\"/>\n  <path d=\"M86 41 C102 42 103 67 84 69\" fill=\"none\" stroke=\"rgba(255,255,255,.55)\" stroke-width=\"1.2\"/>\n  <path d=\"${inner}\" fill=\"${fill}\"/>\n  <path d=\"M30 ${top} L80 ${top}\" stroke=\"rgba(255,220,170,.5)\" stroke-width=\"1\"/>\n  <path d=\"M20 18 L24 84 Q25 94 36 94 H74 Q85 94 86 84 L90 18 Z\" fill=\"url(#kgl)\" stroke=\"rgba(255,255,255,.95)\" stroke-width=\"2.4\"/>\n  <path d=\"M26 22 L30 76 Q31 83 37 84 H73\" fill=\"none\" stroke=\"rgba(255,255,255,.45)\" stroke-width=\"1\"/>\n  <path d=\"M25 26 L28 70\" stroke=\"#fff\" stroke-width=\"2.5\" opacity=\".55\" stroke-linecap=\"round\"/>\n  </svg>`; };\n\nconst tall = (fill, top) => `<svg width=\"70\" height=\"106\" viewBox=\"0 0 80 122\">${defs}\n  <ellipse cx=\"40\" cy=\"116\" rx=\"24\" ry=\"3\" fill=\"#000\" opacity=\".22\"/>\n  <path d=\"M20 ${top} L22 104 Q23 110 30 110 H50 Q57 110 58 104 L60 ${top} Z\" fill=\"${fill}\"/>\n  <path d=\"M12 8 L15 106 Q16 114 25 114 H55 Q64 114 65 106 L68 8 Z\" fill=\"url(#kgl)\" stroke=\"rgba(255,255,255,.95)\" stroke-width=\"2.2\"/>\n  <path d=\"M18 12 L21 102 Q22 108 28 109 H52\" fill=\"none\" stroke=\"rgba(255,255,255,.45)\" stroke-width=\"1\"/>\n  <path d=\"M17 16 L20 96\" stroke=\"#fff\" stroke-width=\"2.5\" opacity=\".55\" stroke-linecap=\"round\"/></svg>`;\nif (n=='Hot Water') return mug(1.0, 'url(#kwa)', 34, false);\nif (n=='Latte Macchiato') return tall('url(#klm)', 14);\nif (n=='Caffe Latte') return tall('url(#kla)', 16);\nif (n=='Milk Foam') return tall('url(#kfo)', 16);\nif (n=='Cappuccino') return mug(1.0, 'url(#kcap)', 26, true);\nconst sc = n=='Ristretto' ? .78 : (n=='Espresso' ? .84 : (n=='Doppio' ? .9 : 1.0));\nconst top = n=='Ristretto' ? 56 : (n=='Espresso'||n=='Doppio' ? 44 : 30);\nreturn mug(sc, 'url(#kcof)', top, true);\n ]]]"
+              go: '[[[ const n=states[''select.krups_coffee_machine_drink'']?.state||''Espresso''; const ml=parseFloat(states[''number.krups_coffee_machine_volume'']?.state)||40; const sila=states[''select.krups_coffee_machine_strength'']?.state||''2 beans''; const vel=states[''select.krups_coffee_machine_size'']?.state||''L''; const R={''Ristretto'':[20,25,30,35,40],''Espresso'':[40,50,60,70],''Lungo'':[70,80,90,100],''Coffee'':[80,90,100,110,120,130,140,150,160,170,180],''Doppio'':[40,50,60,70,80,90,100,110,120,130,140],''Americano'':[90,100,110,120,130,140,150],''Hot Water'':[20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200,210,220,230,240,250]}; const MILK=[''Cappuccino'',''Caffe Latte'',''Latte Macchiato'',''Milk Foam'']; const isMilk=MILK.includes(n); const list=R[n]||[]; let cv=list.length?list.reduce((a,b)=>Math.abs(b-ml)<Math.abs(a-ml)?b:a):0; let st=list.indexOf(cv)-2; if(st>list.length-5) st=list.length-5; if(st<0) st=0; const s=states[''sensor.krups_coffee_machine_state'']?.state||''''; const run=[''Preparing'',''Grinding'',''Tamping'',''Pre-brewing'',''Dispensing'',''Finishing'',''Ejecting grounds'',''Rinsing'',''Milk rinse''].includes(s); return run ? `<span style="color:#7CFC8A">${s.toUpperCase()}</span>` : ''START''; ]]]'
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.krups_coffee_machine_brew_and_switch_off
+            styles:
+              grid:
+              - grid-template-areas: '"n" "line" "cup" "go"'
+              - grid-template-rows: 26px 4px 1fr 40px
+              card:
+              - background: linear-gradient(180deg, rgba(190,225,240,.50), rgba(150,195,215,.38))
+              - backdrop-filter: blur(1.5px)
+              - border-radius: 10px
+              - box-shadow: none
+              - border: none
+              - height: 200px
+              - padding: 6px 8px
+              name:
+              - color: '#fff'
+              - font-size: 13px
+              - font-weight: '800'
+              - letter-spacing: .5px
+              - white-space: normal
+              - line-height: '1.1'
+              - text-shadow: 0 1px 3px rgba(0,0,0,.4)
+              custom_fields:
+                cup:
+                - align-self: center
+                go:
+                - border: '2px solid #f39c12'
+                - border-radius: 2px
+                - color: '#fff'
+                - font-weight: '800'
+                - font-size: 13px
+                - letter-spacing: 1px
+                - padding: 4px 0
+                - width: 80%
+                - justify-self: center
+                - text-shadow: 0 1px 3px rgba(0,0,0,.5)
+            extra_styles: '#name::after{content:'''';display:block;margin:6px auto 0;width:80%;height:1.5px;background:rgba(255,255,255,.8)}'
+          - type: custom:krups-wheel-card
+            height: 200
+        card_mod:
+          style:
+            .: 'ha-card { border-radius: 12px; overflow: hidden; border: none; padding: 0; background-size: cover; background-position: center; background-image: url(''/local/krups/bg_{% set n = states(''select.krups_coffee_machine_drink'') %}{{ ''water'' if n == ''Hot Water'' else (''milk'' if n in [''Cappuccino'',''Caffe Latte'',''Latte Macchiato'',''Milk Foam''] else ''coffee'') }}.svg?v=1''); }'
+      - type: grid
+        columns: 3
+        square: false
+        cards:
+        - type: custom:button-card
+          entity: button.krups_coffee_machine_stop
+          name: Stop
+          icon: mdi:stop-circle-outline
+          show_state: false
+          layout: icon_name
+          tap_action:
+            action: perform-action
+            perform_action: button.press
+            target:
+              entity_id: button.krups_coffee_machine_stop
+          styles:
+            card:
+            - height: 30px
+            - border-radius: 8px
+            - background: '#24394c'
+            - border: '1px solid #e53935'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '#fff'
+            - white-space: normal
+            icon:
+            - width: 16px
+            - color: '#e53935'
+        - type: custom:button-card
+          entity: button.krups_coffee_machine_milk_rinse
+          name: Milk rinse
+          icon: mdi:water-sync
+          show_state: false
+          layout: icon_name
+          tap_action:
+            action: perform-action
+            perform_action: button.press
+            target:
+              entity_id: button.krups_coffee_machine_milk_rinse
+          styles:
+            card:
+            - height: 30px
+            - border-radius: 8px
+            - background: '#24394c'
+            - border: '1px solid #42a5f5'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '#fff'
+            - white-space: normal
+            icon:
+            - width: 16px
+            - color: '#42a5f5'
+        - type: custom:button-card
+          entity: button.krups_coffee_machine_power_on
+          name: Power on
+          icon: mdi:power
+          show_state: false
+          layout: icon_name
+          tap_action:
+            action: perform-action
+            perform_action: button.press
+            target:
+              entity_id: button.krups_coffee_machine_power_on
+          styles:
+            card:
+            - height: 30px
+            - border-radius: 8px
+            - background: '#24394c'
+            - border: '1px solid #43a047'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '#fff'
+            - white-space: normal
+            icon:
+            - width: 16px
+            - color: '#43a047'
+      - type: custom:button-card
+        show_icon: false
+        show_name: false
+        show_state: false
+        triggers_update:
+        - sensor.krups_coffee_machine_state
+        - sensor.krups_coffee_machine_water_and_trays
+        - sensor.krups_coffee_machine_dispensed
+        custom_fields:
+          i: '[[[ const s=states[''sensor.krups_coffee_machine_state'']?.state, nd=states[''sensor.krups_coffee_machine_water_and_trays'']?.state, v=states[''sensor.krups_coffee_machine_dispensed'']?.state; const w = nd && nd!=''OK'' && nd!=''Off''; return `State: <b>${s}</b> · Water &amp; trays: <b style="color:${w?''#e53935'':''inherit''}">${nd}</b>${parseFloat(v)>0?` · dispensed <b>${v} ml</b>`:''''} · <span style="opacity:.7">switches off after brewing</span><img src=''/local/krups/olaf-logo.svg'' style=''height:18px;width:18px;float:right;margin-left:6px;border-radius:4px''>`; ]]]'
+        styles:
+          grid:
+          - grid-template-areas: '"i"'
+          card:
+          - padding: 8px 10px
+          - border-radius: 10px
+          custom_fields:
+            i:
+            - font-size: 12px
+            - justify-self: start
+            - text-align: left
+            - white-space: normal
+    card_mod:
+      style: 'ha-card { max-width: 560px; margin: 8px auto; background: none; box-shadow: none; border: none; }'
