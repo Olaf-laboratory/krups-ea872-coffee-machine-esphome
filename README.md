@@ -65,7 +65,7 @@ no internet connection (the machine itself has no connectivity).
 1. **Unplug the machine from the socket** and let it cool down. Empty the water tank and the drip tray.
 2. Open the bean container lid. At the two front corners of the top there is a small round **cap** –
    lift it off; underneath is a **Torx screw**. Remove both screws.
-3. **Carefully unclip the grey front panel together with the display** (start at the top edge, go slowly –
+3. **Carefully unclip the whole grey front panel together with the display** (start at the top edge, go slowly –
    the display stays connected by its 6-wire cable, do not pull on it).
 4. **Empty the bean container** (a vacuum cleaner helps) and remove the **3 Torx screws** inside it
    (one of them is on the grinder adjustment arm) – then the top cover can be taken off.
