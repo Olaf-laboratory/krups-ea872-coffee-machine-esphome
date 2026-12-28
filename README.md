@@ -162,7 +162,9 @@ Files in [`dashboard/`](dashboard):
 |---|---|
 | `www/krups/` | copy the folder to `/config/www/krups/` (wheel card, backgrounds, logo) |
 | `coffee-view.yaml` | the control panel as a view (`/lovelace/coffee`) – paste into the raw configuration editor under `views:` |
-| `tile-card.yaml` | a tile that opens the panel – as a popup on wide screens (browser_mod), as the view on phones |
+| `tile-card.yaml` | the coffee machine tile – KRUPS logo, frame by state; opens the panel as a popup on wide screens (browser_mod), as the view on phones |
+
+![tile states](docs/tile-states.png)
 
 1. Install from HACS: **button-card**, **card-mod**, **layout-card** (and **browser_mod** for the popup).
 2. Copy `dashboard/www/krups/` to `/config/www/krups/`.
