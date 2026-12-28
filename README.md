@@ -61,6 +61,19 @@ no internet connection (the machine itself has no connectivity).
 - [ ] Capture the remaining milk sizes (M/XL), descaling, filter and error messages
 - [ ] Waking the display itself (it reacts only to a touch)
 
+## Opening the machine
+1. **Unplug the machine from the socket** and let it cool down. Empty the water tank and the drip tray.
+2. Open the bean container lid. At the two front corners of the top there is a small round **cap** –
+   lift it off; underneath is a **Torx screw**. Remove both screws.
+3. **Carefully unclip the grey front panel together with the display** (start at the top edge, go slowly –
+   the display stays connected by its 6-wire cable, do not pull on it).
+4. The display board is in a grey housing on the back of the panel; the 6-wire cable goes to connector **CN1**
+   (see the wiring below). Reassemble in reverse order.
+
+| 1 – caps and screws on the top | 2 – cap lifted, Torx screw | 3 – unclip the front panel with the display |
+|---|---|---|
+| ![caps](docs/open-1-caps.jpg) | ![screw](docs/open-2-screw.jpg) | ![front panel](docs/open-3-front-panel.jpg) |
+
 ## Wiring
 ![wiring](docs/wiring.png)
 
