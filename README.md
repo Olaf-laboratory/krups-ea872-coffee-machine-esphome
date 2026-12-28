@@ -67,12 +67,18 @@ no internet connection (the machine itself has no connectivity).
    lift it off; underneath is a **Torx screw**. Remove both screws.
 3. **Carefully unclip the grey front panel together with the display** (start at the top edge, go slowly –
    the display stays connected by its 6-wire cable, do not pull on it).
-4. The display board is in a grey housing on the back of the panel; the 6-wire cable goes to connector **CN1**
+4. **Empty the bean container** (a vacuum cleaner helps) and remove the **3 Torx screws** inside it
+   (one of them is on the grinder adjustment arm) – then the top cover can be taken off.
+5. The display board is in a grey housing on the back of the panel; the 6-wire cable goes to connector **CN1**
    (see the wiring below). Reassemble in reverse order.
 
-| 1 – caps and screws on the top | 2 – cap lifted, Torx screw | 3 – unclip the front panel with the display |
-|---|---|---|
-| ![caps](docs/open-1-caps.jpg) | ![screw](docs/open-2-screw.jpg) | ![front panel](docs/open-3-front-panel.jpg) |
+| 1 – caps and screws on the top | 2 – cap lifted, Torx screw |
+|---|---|
+| ![caps](docs/open-1-caps.jpg) | ![screw](docs/open-2-screw.jpg) |
+
+| 3 – unclip the front panel with the display | 4 – bean container emptied, 3 Torx screws |
+|---|---|
+| ![front panel](docs/open-3-front-panel.jpg) | ![hopper screws](docs/open-4-hopper-screws.jpg) |
 
 ## Wiring
 ![wiring](docs/wiring.png)
